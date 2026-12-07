@@ -4,7 +4,7 @@ export class CreateRobotDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
-  robotName: string;
+  robotName!: string;
 
   @IsString()
   @IsOptional()

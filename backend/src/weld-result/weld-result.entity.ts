@@ -7,179 +7,179 @@ import { Defect } from '../defect/defect.entity';
 @Entity('weld_result')
 export class WeldResult {
   @PrimaryColumn({ type: 'integer', name: 'result_id' })
-  resultId: number;
+  resultId!: number;
 
   @Column({ type: 'integer', name: 'configuration_id', nullable: false })
-  configurationId: number;
+  configurationId!: number;
 
   @Column({ type: 'integer', name: 'model_id', nullable: true })
-  modelId: number | null;
+  modelId!: number | null;
 
   @Column({ type: 'integer', name: 'employee_id', nullable: false })
-  employeeId: number;
+  employeeId!: number;
 
   @Column({ type: 'integer', name: 'welder_id', nullable: true })
-  welderId: number | null;
+  welderId!: number | null;
 
   @Column({ type: 'integer', name: 'defect_id', nullable: true })
-  defectId: number | null;
+  defectId!: number | null;
 
   @Column({ type: 'varchar', length: 50, name: 'joint_type', nullable: false })
-  jointType: string;
+  jointType!: string;
 
   @Column({ type: 'decimal', precision: 10, scale: 2, name: 'metal_thickness', nullable: false })
-  metalThickness: string;
+  metalThickness!: string;
 
   @Column({ type: 'varchar', length: 20, name: 'weld_type', nullable: false })
-  weldType: string;
+  weldType!: string;
 
   @Column({ type: 'decimal', precision: 10, scale: 2, name: 'fillet_size', nullable: true })
-  filletSize: string | null;
+  filletSize!: string | null;
 
   @Column({ type: 'varchar', length: 20, name: 'welder_param_type', nullable: false })
-  welderParamType: string;
+  welderParamType!: string;
 
   @Column({ type: 'varchar', length: 20, name: 'welder_current', nullable: false })
-  welderCurrent: string;
+  welderCurrent!: string;
 
   @Column({ type: 'decimal', precision: 8, scale: 2, name: 'weld_speed', nullable: true })
-  weldSpeed: string | null;
+  weldSpeed!: string | null;
 
   @Column({ type: 'decimal', precision: 8, scale: 2, name: 'max_rotation', nullable: true })
-  maxRotation: string | null;
+  maxRotation!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'low_pass_filter', nullable: true })
-  lowPassFilter: string | null;
+  lowPassFilter!: string | null;
 
   @Column({ type: 'boolean', name: 'enable_touch_based_search', default: false })
-  enableTouchBasedSearch: boolean;
+  enableTouchBasedSearch!: boolean;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'start_arc_time', nullable: true })
-  startArcTime: string | null;
+  startArcTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'start_arc_current_amperage', nullable: true })
-  startArcCurrentAmperage: string | null;
+  startArcCurrentAmperage!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'start_arc_voltage', nullable: true })
-  startArcVoltage: string | null;
+  startArcVoltage!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'start_gas_time', nullable: true })
-  startGasTime: string | null;
+  startGasTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'start_ramp_up_time', nullable: true })
-  startRampUpTime: string | null;
+  startRampUpTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'work_arc_time', nullable: true })
-  workArcTime: string | null;
+  workArcTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'work_arc_current_amperage', nullable: true })
-  workArcCurrentAmperage: string | null;
+  workArcCurrentAmperage!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'work_arc_voltage', nullable: true })
-  workArcVoltage: string | null;
+  workArcVoltage!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'work_gas_time', nullable: true })
-  workGasTime: string | null;
+  workGasTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'work_ramp_up_time', nullable: true })
-  workRampUpTime: string | null;
+  workRampUpTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'end_arc_time', nullable: true })
-  endArcTime: string | null;
+  endArcTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'end_arc_current_amperage', nullable: true })
-  endArcCurrentAmperage: string | null;
+  endArcCurrentAmperage!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'end_arc_voltage', nullable: true })
-  endArcVoltage: string | null;
+  endArcVoltage!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'end_gas_time', nullable: true })
-  endGasTime: string | null;
+  endGasTime!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'end_ramp_up_time', nullable: true })
-  endRampUpTime: string | null;
+  endRampUpTime!: string | null;
 
   @Column({ type: 'boolean', name: 'weaving', default: true })
-  weaving: boolean;
+  weaving!: boolean;
 
   @Column({ type: 'varchar', length: 100, name: 'weaving_method', nullable: true })
-  weavingMethod: string | null;
+  weavingMethod!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'swing_l_amplitude', nullable: true })
-  swingLAmplitude: string | null;
+  swingLAmplitude!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'swing_r_amplitude', nullable: true })
-  swingRAmplitude: string | null;
+  swingRAmplitude!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'weave_freq', nullable: true })
-  weaveFreq: string | null;
+  weaveFreq!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'left_dwell', nullable: true })
-  leftDwell: string | null;
+  leftDwell!: string | null;
 
   @Column({ type: 'numeric', precision: 10, scale: 5, name: 'right_dwell', nullable: true })
-  rightDwell: string | null;
+  rightDwell!: string | null;
 
   @Column({ type: 'boolean', name: 'enable_arc_tracking', default: false })
-  enableArcTracking: boolean;
+  enableArcTracking!: boolean;
 
   @Column({ type: 'boolean', name: 'no_lateral_correction', default: false })
-  noLateralCorrection: boolean;
+  noLateralCorrection!: boolean;
 
   @Column({ type: 'boolean', name: 'no_vertical_correction', default: false })
-  noVerticalCorrection: boolean;
+  noVerticalCorrection!: boolean;
 
   @Column({ type: 'decimal', precision: 8, scale: 2, name: 'max_vertical_corr_angle', nullable: true })
-  maxVerticalCorrAngle: string | null;
+  maxVerticalCorrAngle!: string | null;
 
   @Column({ type: 'decimal', precision: 8, scale: 2, name: 'max_lateral_corr_angle', nullable: true })
-  maxLateralCorrAngle: string | null;
+  maxLateralCorrAngle!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'vertical_offset_limit', nullable: true })
-  verticalOffsetLimit: string | null;
+  verticalOffsetLimit!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'lateral_offset_limit', nullable: true })
-  lateralOffsetLimit: string | null;
+  lateralOffsetLimit!: string | null;
 
   @Column({ type: 'decimal', precision: 6, scale: 2, name: 'left_and_right_current_comp', nullable: true })
-  leftAndRightCurrentComp: string | null;
+  leftAndRightCurrentComp!: string | null;
 
   @Column({ type: 'text', name: 'result_photo_path', nullable: true })
-  resultPhotoPath: string | null;
+  resultPhotoPath!: string | null;
 
   @Column({ type: 'text', name: 'comment', nullable: true })
-  comment: string | null;
+  comment!: string | null;
 
   @Column({ type: 'integer', name: 'quality_score_welder', nullable: true })
-  qualityScoreWelder: number | null;
+  qualityScoreWelder!: number | null;
 
   @Column({ type: 'integer', name: 'quality_score_otk', nullable: true })
-  qualityScoreOtk: number | null;
+  qualityScoreOtk!: number | null;
 
   @Column({ type: 'boolean', name: 'is_metal_cleaned', default: false })
-  isMetalCleaned: boolean;
+  isMetalCleaned!: boolean;
 
   @Column({ type: 'date', name: 'welding_date', nullable: false })
-  weldingDate: string;
+  weldingDate!: string;
 
   // ===== Связи =====
   @ManyToOne(() => Configuration, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'configuration_id' })
-  configuration: Configuration;
+  configuration!: Configuration;
 
   @ManyToOne(() => Model3D, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'model_id' })
-  model: Model3D | null;
+  model!: Model3D | null;
 
   @ManyToOne(() => Employee, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'employee_id' })
-  employee: Employee;
+  employee!: Employee;
 
   @ManyToOne(() => Employee, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'welder_id' })
-  welder: Employee | null;
+  welder!: Employee | null;
 
   @ManyToOne(() => Defect, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'defect_id' })
-  defect: Defect | null;
+  defect!: Defect | null;
 }

@@ -4,7 +4,7 @@ export class CreateModel3DDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
-  modelName: string;
+  modelName!: string;
 
   @IsString()
   @IsOptional()

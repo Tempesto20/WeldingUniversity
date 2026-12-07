@@ -6,7 +6,7 @@ export class Robot {
     type: 'integer',
     name: 'robot_id',
   })
-  robotId: number;
+  robotId!: number;
 
   @Column({
     type: 'varchar',
@@ -14,12 +14,12 @@ export class Robot {
     name: 'robot_name',
     nullable: false,
   })
-  robotName: string;
+  robotName!: string;
 
   @Column({
     type: 'text',
     name: 'characteristic',
     nullable: true,
   })
-  characteristic: string | null;
+  characteristic!: string | null;
 }

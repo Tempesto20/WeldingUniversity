@@ -10,35 +10,35 @@ export class Configuration {
     type: 'integer',
     name: 'configuration_id',
   })
-  configurationId: number;
+  configurationId!: number;
 
   @Column({
     type: 'integer',
     name: 'robot_id',
     nullable: false,
   })
-  robotId: number;
+  robotId!: number;
 
   @Column({
     type: 'integer',
     name: 'equipment_id',
     nullable: false,
   })
-  equipmentId: number;
+  equipmentId!: number;
 
   @Column({
     type: 'integer',
     name: 'gas_id',
     nullable: true,
   })
-  gasId: number | null;
+  gasId!: number | null;
 
   @Column({
     type: 'integer',
     name: 'wire_id',
     nullable: true,
   })
-  wireId: number | null;
+  wireId!: number | null;
 
   @Column({
     type: 'varchar',
@@ -46,22 +46,22 @@ export class Configuration {
     name: 'configuration_name',
     nullable: false,
   })
-  configurationName: string;
+  configurationName!: string;
 
   // ===== Связи =====
   @ManyToOne(() => Robot, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'robot_id' })
-  robot: Robot;
+  robot!: Robot;
 
   @ManyToOne(() => WeldingEquipment, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'equipment_id' })
-  equipment: WeldingEquipment;
+  equipment!: WeldingEquipment;
 
   @ManyToOne(() => WeldingGase, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'gas_id' })
-  gas: WeldingGase | null;
+  gas!: WeldingGase | null;
 
   @ManyToOne(() => WeldingWire, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'wire_id' })
-  wire: WeldingWire | null;
+  wire!: WeldingWire | null;
 }

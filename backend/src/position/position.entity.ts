@@ -6,7 +6,7 @@ export class Position {
     type: 'integer',
     name: 'position_id',
   })
-  positionId: number;
+  positionId!: number;
 
   @Column({
     type: 'varchar',
@@ -15,5 +15,5 @@ export class Position {
     nullable: false,
     unique: true,
   })
-  positionName: string;
+  positionName!: string;
 }

@@ -6,7 +6,7 @@ export class Defect {
     type: 'integer',
     name: 'defect_id',
   })
-  defectId: number;
+  defectId!: number;
 
   @Column({
     type: 'varchar',
@@ -14,5 +14,5 @@ export class Defect {
     name: 'defect_type',
     nullable: false,
   })
-  defectType: string;
+  defectType!: string;
 }

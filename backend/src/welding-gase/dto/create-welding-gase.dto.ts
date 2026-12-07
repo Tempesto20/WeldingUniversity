@@ -4,7 +4,7 @@ export class CreateWeldingGaseDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  gasName: string;
+  gasName!: string;
 
   @IsString()
   @IsOptional()

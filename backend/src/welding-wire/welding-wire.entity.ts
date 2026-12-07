@@ -6,7 +6,7 @@ export class WeldingWire {
     type: 'integer',
     name: 'wire_id',
   })
-  wireId: number;
+  wireId!: number;
 
   @Column({
     type: 'varchar',
@@ -14,12 +14,12 @@ export class WeldingWire {
     name: 'wire_name',
     nullable: false,
   })
-  wireName: string;
+  wireName!: string;
 
   @Column({
     type: 'text',
     name: 'characteristic',
     nullable: true,
   })
-  characteristic: string | null;
+  characteristic!: string | null;
 }

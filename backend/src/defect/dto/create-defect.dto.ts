@@ -4,5 +4,5 @@ export class CreateDefectDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  defectType: string;
+  defectType!: string;
 }

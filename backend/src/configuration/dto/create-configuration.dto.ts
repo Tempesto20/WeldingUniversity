@@ -10,11 +10,11 @@ import {
 export class CreateConfigurationDto {
   @IsInt()
   @Min(1)
-  robotId: number;
+  robotId!: number;
 
   @IsInt()
   @Min(1)
-  equipmentId: number;
+  equipmentId!: number;
 
   @IsInt()
   @Min(1)
@@ -29,5 +29,5 @@ export class CreateConfigurationDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
-  configurationName: string;
+  configurationName!: string;
 }

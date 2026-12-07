@@ -4,7 +4,7 @@ export class CreateWeldingWireDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  wireName: string;
+  wireName!: string;
 
   @IsString()
   @IsOptional()

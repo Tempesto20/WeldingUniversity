@@ -14,19 +14,19 @@ export class CreateAppUserDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  login: string;
+  login!: string;
 
   @IsString()
   @IsNotEmpty()
-  password: string;
+  password!: string;
 
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
-  fullName: string;
+  fullName!: string;
 
   @IsEnum(UserRole)
-  role: UserRole;
+  role!: UserRole;
 
   @IsInt()
   @Min(1)

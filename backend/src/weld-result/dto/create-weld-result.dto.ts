@@ -16,7 +16,7 @@ export class CreateWeldResultDto {
   // ===== Внешние ключи =====
   @IsInt()
   @Min(1)
-  configurationId: number;
+  configurationId!: number;
 
   @IsInt()
   @Min(1)
@@ -25,7 +25,7 @@ export class CreateWeldResultDto {
 
   @IsInt()
   @Min(1)
-  employeeId: number;
+  employeeId!: number;
 
   @IsInt()
   @Min(1)
@@ -41,14 +41,14 @@ export class CreateWeldResultDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(50)
-  jointType: string;
+  jointType!: string;
 
   @IsNumberString()
-  metalThickness: string;
+  metalThickness!: string;
 
   @IsString()
   @IsIn(['V', 'L'])
-  weldType: string;
+  weldType!: string;
 
   @IsNumberString()
   @IsOptional()
@@ -56,11 +56,11 @@ export class CreateWeldResultDto {
 
   @IsString()
   @IsIn(['unary', 'separate'])
-  welderParamType: string;
+  welderParamType!: string;
 
   @IsString()
   @IsIn(['DC', 'Pulse'])
-  welderCurrent: string;
+  welderCurrent!: string;
 
   @IsNumberString()
   @IsOptional()
@@ -230,5 +230,5 @@ export class CreateWeldResultDto {
   isMetalCleaned?: boolean;
 
   @IsDateString()
-  weldingDate: string;
+  weldingDate!: string;
 }

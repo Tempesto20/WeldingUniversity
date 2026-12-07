@@ -17,7 +17,7 @@ export class AppUser {
     type: 'integer',
     name: 'user_id',
   })
-  userId: number;
+  userId!: number;
 
   @Column({
     type: 'varchar',
@@ -26,14 +26,14 @@ export class AppUser {
     nullable: false,
     unique: true,
   })
-  login: string;
+  login!: string;
 
   @Column({
     type: 'text',
     name: 'password',
     nullable: false,
   })
-  password: string;
+  password!: string;
 
   @Column({
     type: 'varchar',
@@ -41,7 +41,7 @@ export class AppUser {
     name: 'full_name',
     nullable: false,
   })
-  fullName: string;
+  fullName!: string;
 
   @Column({
     type: 'enum',
@@ -50,38 +50,38 @@ export class AppUser {
     name: 'role',
     nullable: false,
   })
-  role: UserRole;
+  role!: UserRole;
 
   @Column({
     type: 'integer',
     name: 'employee_id',
     nullable: true,
   })
-  employeeId: number | null;
+  employeeId!: number | null;
 
   @Column({
     type: 'boolean',
     name: 'is_active',
     default: true,
   })
-  isActive: boolean;
+  isActive!: boolean;
 
   @Column({
     type: 'timestamptz',
     name: 'created_at',
     default: () => 'NOW()',
   })
-  createdAt: Date;
+  createdAt!: Date;
 
   @Column({
     type: 'timestamptz',
     name: 'updated_at',
     default: () => 'NOW()',
   })
-  updatedAt: Date;
+  updatedAt!: Date;
 
   // ===== Связи =====
   @ManyToOne(() => Employee, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'employee_id' })
-  employee: Employee | null;
+  employee!: Employee | null;
 }

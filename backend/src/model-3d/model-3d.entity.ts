@@ -6,7 +6,7 @@ export class Model3D {
     type: 'integer',
     name: 'model_id',
   })
-  modelId: number;
+  modelId!: number;
 
   @Column({
     type: 'varchar',
@@ -14,7 +14,7 @@ export class Model3D {
     name: 'model_name',
     nullable: false,
   })
-  modelName: string;
+  modelName!: string;
 
   @Column({
     type: 'varchar',
@@ -22,19 +22,19 @@ export class Model3D {
     name: 'dimensions',
     nullable: true,
   })
-  dimensions: string | null;
+  dimensions!: string | null;
 
   @Column({
     type: 'text',
     name: 'screenshot_path',
     nullable: true,
   })
-  screenshotPath: string | null;
+  screenshotPath!: string | null;
 
   @Column({
     type: 'text',
     name: 'file_path',
     nullable: true,
   })
-  filePath: string | null;
+  filePath!: string | null;
 }

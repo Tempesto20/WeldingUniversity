@@ -6,7 +6,7 @@ export class WeldingGase {
     type: 'integer',
     name: 'gas_id',
   })
-  gasId: number;
+  gasId!: number;
 
   @Column({
     type: 'varchar',
@@ -14,12 +14,12 @@ export class WeldingGase {
     name: 'gas_name',
     nullable: false,
   })
-  gasName: string;
+  gasName!: string;
 
   @Column({
     type: 'text',
     name: 'characteristic',
     nullable: true,
   })
-  characteristic: string | null;
+  characteristic!: string | null;
 }

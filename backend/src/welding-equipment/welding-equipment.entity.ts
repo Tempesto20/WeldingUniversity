@@ -6,7 +6,7 @@ export class WeldingEquipment {
     type: 'integer',
     name: 'equipment_id',
   })
-  equipmentId: number;
+  equipmentId!: number;
 
   @Column({
     type: 'varchar',
@@ -14,12 +14,12 @@ export class WeldingEquipment {
     name: 'equipment_name',
     nullable: false,
   })
-  equipmentName: string;
+  equipmentName!: string;
 
   @Column({
     type: 'text',
     name: 'characteristic',
     nullable: true,
   })
-  characteristic: string | null;
+  characteristic!: string | null;
 }

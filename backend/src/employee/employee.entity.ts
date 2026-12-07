@@ -7,7 +7,7 @@ export class Employee {
     type: 'integer',
     name: 'employee_id',
   })
-  employeeId: number;
+  employeeId!: number;
 
   @Column({
     type: 'varchar',
@@ -15,17 +15,17 @@ export class Employee {
     name: 'full_name',
     nullable: false,
   })
-  fullName: string;
+  fullName!: string;
 
   @Column({
     type: 'integer',
     name: 'position_id',
     nullable: false,
   })
-  positionId: number;
+  positionId!: number;
 
   // ===== Связи =====
   @ManyToOne(() => Position, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'position_id' })
-  position: Position;
+  position!: Position;
 }

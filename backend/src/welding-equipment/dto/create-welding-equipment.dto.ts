@@ -4,7 +4,7 @@ export class CreateWeldingEquipmentDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
-  equipmentName: string;
+  equipmentName!: string;
 
   @IsString()
   @IsOptional()
