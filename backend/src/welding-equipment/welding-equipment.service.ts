@@ -35,16 +35,7 @@ export class WeldingEquipmentService {
   async create(
     createWeldingEquipmentDto: CreateWeldingEquipmentDto,
   ): Promise<WeldingEquipment> {
-    // Генерация нового ID 
-    const maxId = await this.weldingEquipmentRepository
-      .createQueryBuilder('welding_equipment')
-      .select('MAX(welding_equipment.equipmentId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const equipment = this.weldingEquipmentRepository.create({
-      equipmentId: newId,
       equipmentName: createWeldingEquipmentDto.equipmentName,
       characteristic: createWeldingEquipmentDto.characteristic ?? null,
     });

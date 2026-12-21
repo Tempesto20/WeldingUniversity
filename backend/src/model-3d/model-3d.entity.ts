@@ -1,11 +1,8 @@
-import { Entity, Column, PrimaryColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('model_3d')
 export class Model3D {
-  @PrimaryColumn({
-    type: 'integer',
-    name: 'model_id',
-  })
+  @PrimaryGeneratedColumn('increment', { name: 'model_id' })
   modelId!: number;
 
   @Column({

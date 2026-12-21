@@ -86,16 +86,9 @@ export class WeldResultService {
   async create(createWeldResultDto: CreateWeldResultDto): Promise<WeldResult> {
     await this.validateRelations(createWeldResultDto);
 
-    // Генерация нового ID
-    const maxId = await this.weldResultRepository
-      .createQueryBuilder('weld_result')
-      .select('MAX(weld_result.resultId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
+    // result_id генерируется PostgreSQL (SERIAL) — вручную не задаём.
+    // DTO уже отдаёт DECIMAL/NUMERIC как string, поэтому приводить типы не нужно.
     const result = this.weldResultRepository.create({
-      resultId: newId,
       ...createWeldResultDto,
       modelId: createWeldResultDto.modelId ?? null,
       welderId: createWeldResultDto.welderId ?? null,

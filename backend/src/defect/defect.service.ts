@@ -31,26 +31,14 @@ export class DefectService {
   }
 
   async create(createDefectDto: CreateDefectDto): Promise<Defect> {
-    // Генерация нового ID 
-    const maxId = await this.defectRepository
-      .createQueryBuilder('defect')
-      .select('MAX(defect.defectId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const defect = this.defectRepository.create({
-      defectId: newId,
       defectType: createDefectDto.defectType,
     });
 
     return this.defectRepository.save(defect);
   }
 
-  async update(
-    id: number,
-    updateDefectDto: UpdateDefectDto,
-  ): Promise<Defect> {
+  async update(id: number, updateDefectDto: UpdateDefectDto): Promise<Defect> {
     const defect = await this.findOne(id);
 
     if (updateDefectDto.defectType !== undefined) {

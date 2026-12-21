@@ -1,4 +1,4 @@
-import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, JoinColumn } from 'typeorm';
 import { Robot } from '../robot/robot.entity';
 import { WeldingEquipment } from '../welding-equipment/welding-equipment.entity';
 import { WeldingGase } from '../welding-gase/welding-gase.entity';
@@ -6,10 +6,7 @@ import { WeldingWire } from '../welding-wire/welding-wire.entity';
 
 @Entity('configuration')
 export class Configuration {
-  @PrimaryColumn({
-    type: 'integer',
-    name: 'configuration_id',
-  })
+  @PrimaryGeneratedColumn('increment', { name: 'configuration_id' })
   configurationId!: number;
 
   @Column({

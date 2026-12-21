@@ -1,4 +1,4 @@
-import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn, PrimaryGeneratedColumn } from 'typeorm';
 import { Configuration } from '../configuration/configuration.entity';
 import { Model3D } from '../model-3d/model-3d.entity';
 import { Employee } from '../employee/employee.entity';
@@ -6,7 +6,7 @@ import { Defect } from '../defect/defect.entity';
 
 @Entity('weld_result')
 export class WeldResult {
-  @PrimaryColumn({ type: 'integer', name: 'result_id' })
+  @PrimaryGeneratedColumn('increment', { name: 'result_id' })
   resultId!: number;
 
   @Column({ type: 'integer', name: 'configuration_id', nullable: false })

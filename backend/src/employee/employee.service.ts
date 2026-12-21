@@ -38,27 +38,10 @@ export class EmployeeService {
     return employee;
   }
 
-  /**
-   * Проверяет существование должности.
-   */
-  private async validatePosition(positionId: number): Promise<void> {
-    await this.positionService.findOne(positionId);
-  }
-
   async create(createEmployeeDto: CreateEmployeeDto): Promise<Employee> {
-    // Проверяем, что должность существует
-    await this.validatePosition(createEmployeeDto.positionId);
-
-    // Генерация нового ID 
-    const maxId = await this.employeeRepository
-      .createQueryBuilder('employee')
-      .select('MAX(employee.employeeId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
+    await this.positionService.findOne(createEmployeeDto.positionId);
 
     const employee = this.employeeRepository.create({
-      employeeId: newId,
       fullName: createEmployeeDto.fullName,
       positionId: createEmployeeDto.positionId,
     });
@@ -73,7 +56,7 @@ export class EmployeeService {
     const employee = await this.findOne(id);
 
     if (updateEmployeeDto.positionId !== undefined) {
-      await this.validatePosition(updateEmployeeDto.positionId);
+      await this.positionService.findOne(updateEmployeeDto.positionId);
       employee.positionId = updateEmployeeDto.positionId;
     }
     if (updateEmployeeDto.fullName !== undefined) {

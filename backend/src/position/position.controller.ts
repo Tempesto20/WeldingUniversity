@@ -28,9 +28,7 @@ export class PositionController {
   }
 
   @Post()
-  async create(
-    @Body() createPositionDto: CreatePositionDto,
-  ): Promise<Position> {
+  async create(@Body() createPositionDto: CreatePositionDto): Promise<Position> {
     return this.positionService.create(createPositionDto);
   }
 

@@ -33,16 +33,7 @@ export class WeldingGaseService {
   async create(
     createWeldingGaseDto: CreateWeldingGaseDto,
   ): Promise<WeldingGase> {
-    // Генерация нового ID 
-    const maxId = await this.weldingGaseRepository
-      .createQueryBuilder('welding_gase')
-      .select('MAX(welding_gase.gasId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const gas = this.weldingGaseRepository.create({
-      gasId: newId,
       gasName: createWeldingGaseDto.gasName,
       characteristic: createWeldingGaseDto.characteristic ?? null,
     });

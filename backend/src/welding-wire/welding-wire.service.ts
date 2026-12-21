@@ -33,16 +33,7 @@ export class WeldingWireService {
   async create(
     createWeldingWireDto: CreateWeldingWireDto,
   ): Promise<WeldingWire> {
-    // Генерация нового ID 
-    const maxId = await this.weldingWireRepository
-      .createQueryBuilder('welding_wire')
-      .select('MAX(welding_wire.wireId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const wire = this.weldingWireRepository.create({
-      wireId: newId,
       wireName: createWeldingWireDto.wireName,
       characteristic: createWeldingWireDto.characteristic ?? null,
     });

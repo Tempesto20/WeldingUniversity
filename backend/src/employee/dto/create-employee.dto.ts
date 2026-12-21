@@ -1,10 +1,4 @@
-import {
-  IsString,
-  IsNotEmpty,
-  MaxLength,
-  IsInt,
-  Min,
-} from 'class-validator';
+import { IsString, IsNotEmpty, MaxLength, IsInt, Min } from 'class-validator';
 
 export class CreateEmployeeDto {
   @IsString()

@@ -1,11 +1,8 @@
-import { Entity, Column, PrimaryColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('welding_equipment')
 export class WeldingEquipment {
-  @PrimaryColumn({
-    type: 'integer',
-    name: 'equipment_id',
-  })
+  @PrimaryGeneratedColumn('increment', { name: 'equipment_id' })
   equipmentId!: number;
 
   @Column({

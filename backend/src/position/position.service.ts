@@ -34,31 +34,18 @@ export class PositionService {
     return position;
   }
 
-  async findByCode(positionName: string): Promise<Position | null> {
-    return this.positionRepository.findOne({
-      where: { positionName },
-    });
-  }
-
   async create(createPositionDto: CreatePositionDto): Promise<Position> {
-    // Проверка UNIQUE на position_name
-    const existing = await this.findByCode(createPositionDto.positionName);
+    const existing = await this.positionRepository.findOne({
+      where: { positionName: createPositionDto.positionName },
+    });
+
     if (existing) {
       throw new ConflictException(
         `Должность "${createPositionDto.positionName}" уже существует`,
       );
     }
 
-    // Генерация нового ID 
-    const maxId = await this.positionRepository
-      .createQueryBuilder('position')
-      .select('MAX(position.positionId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const position = this.positionRepository.create({
-      positionId: newId,
       positionName: createPositionDto.positionName,
     });
 
@@ -72,13 +59,16 @@ export class PositionService {
     const position = await this.findOne(id);
 
     if (updatePositionDto.positionName !== undefined) {
-      // Проверка, что новое имя не занято другой должностью
-      const existing = await this.findByCode(updatePositionDto.positionName);
+      const existing = await this.positionRepository.findOne({
+        where: { positionName: updatePositionDto.positionName },
+      });
+
       if (existing && existing.positionId !== id) {
         throw new ConflictException(
           `Должность "${updatePositionDto.positionName}" уже существует`,
         );
       }
+
       position.positionName = updatePositionDto.positionName;
     }
 

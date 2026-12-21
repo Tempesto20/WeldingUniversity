@@ -31,16 +31,7 @@ export class Model3DService {
   }
 
   async create(createModel3DDto: CreateModel3DDto): Promise<Model3D> {
-    // Генерация нового ID 
-    const maxId = await this.model3DRepository
-      .createQueryBuilder('model_3d')
-      .select('MAX(model_3d.modelId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const model = this.model3DRepository.create({
-      modelId: newId,
       modelName: createModel3DDto.modelName,
       dimensions: createModel3DDto.dimensions ?? null,
       screenshotPath: createModel3DDto.screenshotPath ?? null,
@@ -50,10 +41,7 @@ export class Model3DService {
     return this.model3DRepository.save(model);
   }
 
-  async update(
-    id: number,
-    updateModel3DDto: UpdateModel3DDto,
-  ): Promise<Model3D> {
+  async update(id: number, updateModel3DDto: UpdateModel3DDto): Promise<Model3D> {
     const model = await this.findOne(id);
 
     if (updateModel3DDto.modelName !== undefined) {

@@ -31,16 +31,7 @@ export class RobotService {
   }
 
   async create(createRobotDto: CreateRobotDto): Promise<Robot> {
-    // Генерация нового ID 
-    const maxId = await this.robotRepository
-      .createQueryBuilder('robot')
-      .select('MAX(robot.robotId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const robot = this.robotRepository.create({
-      robotId: newId,
       robotName: createRobotDto.robotName,
       characteristic: createRobotDto.characteristic ?? null,
     });

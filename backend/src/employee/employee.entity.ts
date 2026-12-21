@@ -1,12 +1,9 @@
-import { Entity, Column, PrimaryColumn, ManyToOne, JoinColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, ManyToOne, JoinColumn } from 'typeorm';
 import { Position } from '../position/position.entity';
 
 @Entity('employee')
 export class Employee {
-  @PrimaryColumn({
-    type: 'integer',
-    name: 'employee_id',
-  })
+  @PrimaryGeneratedColumn('increment', { name: 'employee_id' })
   employeeId!: number;
 
   @Column({
@@ -24,7 +21,6 @@ export class Employee {
   })
   positionId!: number;
 
-  // ===== Связи =====
   @ManyToOne(() => Position, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'position_id' })
   position!: Position;

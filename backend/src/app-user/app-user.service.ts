@@ -2,7 +2,6 @@ import {
   Injectable,
   NotFoundException,
   ConflictException,
-  BadRequestException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -39,45 +38,22 @@ export class AppUserService {
     return user;
   }
 
-  async findByLogin(login: string): Promise<AppUser | null> {
-    return this.appUserRepository.findOne({
-      where: { login },
-      relations: { employee: true },
-    });
-  }
-
-  /**
-   * Проверяет, что связанный сотрудник существует (если передан).
-   */
-  private async validateEmployee(
-    employeeId: number | null | undefined,
-  ): Promise<void> {
-    if (employeeId !== undefined && employeeId !== null) {
-      await this.employeeService.findOne(employeeId);
-    }
-  }
-
   async create(createAppUserDto: CreateAppUserDto): Promise<AppUser> {
-    const existing = await this.findByLogin(createAppUserDto.login);
+    const existing = await this.appUserRepository.findOne({
+      where: { login: createAppUserDto.login },
+    });
+
     if (existing) {
       throw new ConflictException(
         `Пользователь с логином "${createAppUserDto.login}" уже существует`,
       );
     }
 
-    // Проверка, что сотрудник существует
-    await this.validateEmployee(createAppUserDto.employeeId);
-
-    // Генерация нового ID 
-    const maxId = await this.appUserRepository
-      .createQueryBuilder('app_user')
-      .select('MAX(app_user.userId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
+    if (createAppUserDto.employeeId !== undefined && createAppUserDto.employeeId !== null) {
+      await this.employeeService.findOne(createAppUserDto.employeeId);
+    }
 
     const user = this.appUserRepository.create({
-      userId: newId,
       login: createAppUserDto.login,
       password: createAppUserDto.password,
       fullName: createAppUserDto.fullName,
@@ -89,24 +65,25 @@ export class AppUserService {
     return this.appUserRepository.save(user);
   }
 
-  async update(
-    id: number,
-    updateAppUserDto: UpdateAppUserDto,
-  ): Promise<AppUser> {
+  async update(id: number, updateAppUserDto: UpdateAppUserDto): Promise<AppUser> {
     const user = await this.findOne(id);
 
     if (updateAppUserDto.login !== undefined) {
-      const existing = await this.findByLogin(updateAppUserDto.login);
+      const existing = await this.appUserRepository.findOne({
+        where: { login: updateAppUserDto.login },
+      });
+
       if (existing && existing.userId !== id) {
         throw new ConflictException(
           `Пользователь с логином "${updateAppUserDto.login}" уже существует`,
         );
       }
+
       user.login = updateAppUserDto.login;
     }
 
-    if (updateAppUserDto.employeeId !== undefined) {
-      await this.validateEmployee(updateAppUserDto.employeeId);
+    if (updateAppUserDto.employeeId !== undefined && updateAppUserDto.employeeId !== null) {
+      await this.employeeService.findOne(updateAppUserDto.employeeId);
       user.employeeId = updateAppUserDto.employeeId;
     }
 
@@ -123,20 +100,11 @@ export class AppUserService {
       user.isActive = updateAppUserDto.isActive;
     }
 
-    user.updatedAt = new Date();
-
     return this.appUserRepository.save(user);
   }
 
   async remove(id: number): Promise<void> {
     const user = await this.findOne(id);
-
-    try {
-      await this.appUserRepository.remove(user);
-    } catch (error) {
-      throw new BadRequestException(
-        'Невозможно удалить пользователя: на него ссылаются другие записи',
-      );
-    }
+    await this.appUserRepository.remove(user);
   }
 }

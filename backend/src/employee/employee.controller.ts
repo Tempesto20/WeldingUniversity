@@ -28,9 +28,7 @@ export class EmployeeController {
   }
 
   @Post()
-  async create(
-    @Body() createEmployeeDto: CreateEmployeeDto,
-  ): Promise<Employee> {
+  async create(@Body() createEmployeeDto: CreateEmployeeDto): Promise<Employee> {
     return this.employeeService.create(createEmployeeDto);
   }
 

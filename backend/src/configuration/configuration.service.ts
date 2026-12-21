@@ -27,24 +27,14 @@ export class ConfigurationService {
   async findAll(): Promise<Configuration[]> {
     return this.configurationRepository.find({
       order: { configurationId: 'ASC' },
-      relations: {
-        robot: true,
-        equipment: true,
-        gas: true,
-        wire: true,
-      },
+      relations: { robot: true, equipment: true, gas: true, wire: true },
     });
   }
 
   async findOne(id: number): Promise<Configuration> {
     const configuration = await this.configurationRepository.findOne({
       where: { configurationId: id },
-      relations: {
-        robot: true,
-        equipment: true,
-        gas: true,
-        wire: true,
-      },
+      relations: { robot: true, equipment: true, gas: true, wire: true },
     });
 
     if (!configuration) {
@@ -54,7 +44,6 @@ export class ConfigurationService {
     return configuration;
   }
 
-
   private async validateRelations(dto: {
     robotId?: number;
     equipmentId?: number;
@@ -62,7 +51,7 @@ export class ConfigurationService {
     wireId?: number | null;
   }): Promise<void> {
     if (dto.robotId !== undefined && dto.robotId !== null) {
-      await this.robotService.findOne(dto.robotId); // бросит 404, если нет
+      await this.robotService.findOne(dto.robotId);
     }
     if (dto.equipmentId !== undefined && dto.equipmentId !== null) {
       await this.weldingEquipmentService.findOne(dto.equipmentId);
@@ -78,19 +67,9 @@ export class ConfigurationService {
   async create(
     createConfigurationDto: CreateConfigurationDto,
   ): Promise<Configuration> {
-    // Проверяем, что все связанные сущности существуют
     await this.validateRelations(createConfigurationDto);
 
-    // Генерация нового ID
-    const maxId = await this.configurationRepository
-      .createQueryBuilder('configuration')
-      .select('MAX(configuration.configurationId)', 'max')
-      .getRawOne();
-
-    const newId = (maxId?.max ?? 0) + 1;
-
     const configuration = this.configurationRepository.create({
-      configurationId: newId,
       robotId: createConfigurationDto.robotId,
       equipmentId: createConfigurationDto.equipmentId,
       gasId: createConfigurationDto.gasId ?? null,
@@ -107,7 +86,6 @@ export class ConfigurationService {
   ): Promise<Configuration> {
     const configuration = await this.findOne(id);
 
-    // Проверяем только те связи, которые меняются
     await this.validateRelations(updateConfigurationDto);
 
     if (updateConfigurationDto.robotId !== undefined) {
@@ -132,7 +110,6 @@ export class ConfigurationService {
 
   async remove(id: number): Promise<void> {
     const configuration = await this.findOne(id);
-
 
     try {
       await this.configurationRepository.remove(configuration);

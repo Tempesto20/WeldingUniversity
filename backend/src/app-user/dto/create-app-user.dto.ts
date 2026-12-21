@@ -4,9 +4,9 @@ import {
   MaxLength,
   IsOptional,
   IsInt,
-  IsBoolean,
-  IsEnum,
   Min,
+  IsEnum,
+  IsBoolean,
 } from 'class-validator';
 import { UserRole } from '../app-user.entity';
 

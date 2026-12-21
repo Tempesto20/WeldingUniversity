@@ -28,9 +28,7 @@ export class Model3DController {
   }
 
   @Post()
-  async create(
-    @Body() createModel3DDto: CreateModel3DDto,
-  ): Promise<Model3D> {
+  async create(@Body() createModel3DDto: CreateModel3DDto): Promise<Model3D> {
     return this.model3DService.create(createModel3DDto);
   }
 
