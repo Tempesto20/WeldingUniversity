@@ -1,201 +1,203 @@
-// Базовый контейнер страницы 
+// ============================================================
+// ОБЩИЕ СТИЛИ ДЛЯ СТРАНИЦ-МЕНЕДЖЕРОВ
+// Палитра: #667eea → #764ba2 (фиолетовый градиент)
+// ============================================================
+
+// ===== Контейнер страницы =====
+// Без градиента на весь экран — фон уже задан в .layout
 .pageContainer {
-  padding: 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 130px);
 }
 
-// Заголовок страницы
+// ===== Панель действий над таблицей =====
+// Заголовок страницы теперь в шапке, поэтому .pageHeader — это
+// компактная панель с кнопками (Обновить / Добавить).
 .pageHeader {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 16px;
-  padding: 24px 32px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
-  gap: 20px;
 
+  // Если где-то остался <h1> внутри .pageHeader — стилизуем скромно
   h1 {
-    margin: 0;
-    color: #1a1a2e;
-    font-size: 28px;
+    margin: 0 auto 0 0;
+    font-size: 20px;
     font-weight: 700;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #1a1a2e;
   }
 }
 
 .headerActions {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
-// Кнопки 
-.btnPrimary, .btnSecondary {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
+// ===== Кнопки =====
+.btnPrimary,
+.btnSecondary,
+.submitButton,
+.cancelButton {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  min-width: 140px;
   justify-content: center;
-  position: relative;
-  overflow: hidden;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  border: none;
+  font-family: inherit;
+  letter-spacing: 0.2px;
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: 0.5s;
-  }
-
-  &:hover::before {
-    left: 100%;
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 }
 
-.btnPrimary {
+.btnPrimary,
+.submitButton {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.28);
 
-  &:hover {
+  &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.38);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
   }
 }
 
 .btnSecondary {
   background: white;
-  color: #667eea;
-  border: 2px solid #667eea;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+  color: #555;
+  border: 1.5px solid #d8dce6;
 
-  &:hover {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  &:hover:not(:disabled) {
+    border-color: #667eea;
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
   }
 }
 
-// Таблица 
+.cancelButton {
+  background: #f5f6fa;
+  color: #555;
+  border: 1.5px solid #e0e3ec;
+
+  &:hover:not(:disabled) {
+    background: #eef0f7;
+    border-color: #c9cde0;
+    color: #333;
+  }
+}
+
+// ===== Таблица =====
 .tableContainer {
-  background: rgba(255, 255, 255, 0.95);
+  background: white;
   border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eee;
+  overflow: hidden;
   overflow-x: auto;
 }
 
 .dataTable {
   width: 100%;
   border-collapse: collapse;
+  font-size: 14px;
 
   thead {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: #f8f9fc;
 
     th {
-      padding: 16px;
+      padding: 14px 16px;
       text-align: left;
-      font-weight: 600;
-      font-size: 14px;
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      color: #666;
+      border-bottom: 1px solid #eef0f5;
+      white-space: nowrap;
     }
   }
 
   tbody {
     tr {
-      border-bottom: 1px solid #eee;
-      transition: background 0.2s;
+      border-bottom: 1px solid #f2f4f8;
+      transition: background 0.15s ease;
+
+      &:last-child {
+        border-bottom: none;
+      }
 
       &:hover {
-        background: rgba(102, 126, 234, 0.05);
+        background: #fafbff;
       }
+    }
 
-      td {
-        padding: 16px;
-        color: #1a1a2e;
-        font-size: 14px;
-      }
+    td {
+      padding: 14px 16px;
+      color: #333;
+      vertical-align: middle;
     }
   }
 }
 
-// Модальное окно 
+// ===== Модальное окно =====
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(3, 5, 85, 0.8);
+  background: rgba(26, 26, 46, 0.55);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
   padding: 20px;
+  z-index: 1000;
   animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .modalContent {
   background: white;
-  border-radius: 12px;
+  border-radius: 16px;
   width: 100%;
-  max-width: 700px;
+  max-width: 560px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  animation: slideUp 0.3s ease;
-  border: 6px solid #0e1ac9;
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.25s ease;
 }
 
 .modalHeader {
-  background: linear-gradient(135deg, #050396 0%, #40a9ff 100%);
-  color: white;
-  padding: 20px 30px;
-  border-radius: 6px 6px 0 0;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #eef0f5;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 16px 16px 0 0;
 
   h2 {
     margin: 0;
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
     flex: 1;
   }
 }
@@ -204,183 +206,293 @@
   background: rgba(255, 255, 255, 0.2);
   border: none;
   color: white;
-  font-size: 24px;
+  font-size: 22px;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   cursor: pointer;
-  width: 36px;
-  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
   transition: all 0.2s;
-  margin-left: 15px;
+  flex-shrink: 0;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.3);
-    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(1.08);
   }
 }
 
+// ===== Форма =====
 .form {
-  padding: 30px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+  }
 }
 
 .formGroup {
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 
   label {
-    display: block;
-    margin-bottom: 8px;
+    font-size: 13px;
     font-weight: 600;
-    color: #262626;
-    font-size: 14px;
+    color: #333;
+    letter-spacing: 0.2px;
   }
 }
 
-.input, .select {
+// ===== Поля ввода (input / textarea / select) =====
+.input,
+.select {
   width: 100%;
-  padding: 10px 14px;
-  border: 2px solid #e8e8e8;
-  border-radius: 6px;
-  font-size: 15px;
-  transition: all 0.3s;
-  background: white;
-  color: #262626;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border: 1.5px solid #e0e3ec;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  outline: none;
 
-  &:focus {
-    outline: none;
-    border-color: #1890ff;
-    box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+  &::placeholder {
+    color: #a0a6b8;
   }
 
   &:hover:not(:disabled) {
-    border-color: #bfbfbf;
+    border-color: #c9cde0;
+  }
+
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+    background: #fff;
+  }
+
+  &:disabled {
+    background: #f5f6fa;
+    color: #999;
+    cursor: not-allowed;
   }
 }
 
+// textarea
+textarea.input {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.5;
+}
+
+// select
 .select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c8c8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 16px;
   padding-right: 40px;
+  cursor: pointer;
 }
 
+// ===== Действия формы =====
 .formActions {
   display: flex;
-  justify-content: space-between;
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 2px solid #f0f0f0;
-  gap: 20px;
-}
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid #eef0f5;
+  flex-wrap: wrap;
 
-.cancelButton, .submitButton {
-  flex: 1;
-  padding: 14px 24px;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.cancelButton {
-  background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
-  color: white;
-
-  &:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
+  button {
+    min-width: 120px;
   }
 }
 
-.submitButton {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-
-  &:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
-}
-
-// Уведомления 
+// ===== Уведомления =====
 .notification {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  padding: 16px 24px;
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
+  bottom: 24px;
+  right: 24px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  font-weight: 500;
   z-index: 1100;
   animation: slideInRight 0.3s ease;
+  max-width: 380px;
+
+  p {
+    margin: 0;
+    flex: 1;
+  }
 
   &.success {
-    background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%);
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: #0a3d2c;
   }
 
   &.error {
-    background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
   }
-}
-
-@keyframes slideInRight {
-  from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
 }
 
 .notificationClose {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.3);
   border: none;
-  color: white;
-  font-size: 20px;
-  cursor: pointer;
-  width: 28px;
-  height: 28px;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.5);
   }
 }
 
-// Загрузка 
+// ===== Загрузка =====
 .loadingContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 400px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.95);
+  padding: 80px 20px;
+  gap: 16px;
+  color: #666;
+  font-size: 14px;
+  background: white;
   border-radius: 16px;
-  padding: 40px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .spinner {
-  width: 60px;
-  height: 60px;
-  border: 4px solid rgba(102, 126, 234, 0.2);
-  border-top: 4px solid #667eea;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e8eaf2;
+  border-top-color: #667eea;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 20px;
+  animation: spin 0.8s linear infinite;
+}
+
+// ===== Анимации =====
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  to { transform: rotate(360deg); }
+}
+
+// ===== Адаптивность =====
+@media (max-width: 768px) {
+  .pageContainer {
+    padding: 12px;
+  }
+
+  .pageHeader {
+    flex-direction: column;
+    align-items: stretch;
+
+    h1 {
+      font-size: 18px;
+    }
+  }
+
+  .headerActions {
+    width: 100%;
+
+    button {
+      flex: 1;
+    }
+  }
+
+  .modalContent {
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  .modalHeader {
+    padding: 16px 18px;
+
+    h2 {
+      font-size: 16px;
+    }
+  }
+
+  .form {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .notification {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+
+  .dataTable {
+    font-size: 13px;
+
+    thead th,
+    tbody td {
+      padding: 10px 12px;
+    }
+  }
 }
