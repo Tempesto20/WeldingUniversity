@@ -399,6 +399,59 @@ textarea.input {
   animation: spin 0.8s linear infinite;
 }
 
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  border: none;
+  font-family: inherit;
+  letter-spacing: 0.2px;
+
+  background: linear-gradient(135deg, #ff4d4f 0%, #ee5a6f 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.3);
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 77, 79, 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+// ===== Компактные кнопки для таблицы =====
+.btnTableEdit,
+.btnTableDelete {
+  min-width: auto;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btnTableEdit {
+  margin-right: 8px;
+}
+
+// ===== Широкая модалка (для WeldResult) =====
+.modalContentWide {
+  max-width: 900px;
+}
+
 // ===== Анимации =====
 @keyframes fadeIn {
   from { opacity: 0; }

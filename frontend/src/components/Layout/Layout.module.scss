@@ -20,12 +20,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 70px;       // ← было height: 70px
+  min-height: 70px;
   padding: 0 24px;
   gap: 16px;
 }
 
-// ===== Логотип =====
+// ===== Логотип (слева) =====
 .logo {
   display: flex;
   align-items: center;
@@ -33,6 +33,7 @@
   text-decoration: none;
   color: inherit;
   flex-shrink: 0;
+  margin-right: 24px;      // ← отступ от логотипа до навигации
 
   .logoIcon {
     font-size: 28px;
@@ -42,24 +43,19 @@
     background-clip: text;
     flex-shrink: 0;
   }
-
 }
 
-
-
-
-
-// =====  навигация =====
+// ===== Навигация (по центру) =====
 .nav {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 8px 0;          // ← было padding: 0 24px 12px
+  padding: 8px 0;
   overflow-x: auto;
   scrollbar-width: thin;
   flex: 1;                 // ← занимает всё доступное место
   min-width: 0;            // ← чтобы overflow-x работал в flex
-  justify-content: flex-end;
+  justify-content: center; // ← центрируем пункты
 
   &::-webkit-scrollbar {
     height: 4px;
@@ -130,11 +126,13 @@
     min-height: 60px;
   }
 
-
-
+  .logo {
+    margin-right: 12px;
+  }
 
   .nav {
     padding: 6px 0;
+    justify-content: flex-start; // ← на мобильных центрирование ломает вид, лучше слева
   }
 
   .navItem {

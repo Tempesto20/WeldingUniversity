@@ -9,25 +9,24 @@ interface LayoutProps {
 interface NavItem {
   path: string;
   label: string;
-  icon: string;
   section?: string;
 }
 
 const navItems: NavItem[] = [
   // Справочники
-  { path: '/robots', label: 'Роботы', icon: '🤖', section: 'Справочники' },
-  { path: '/welding-equipments', label: 'Оборудование', icon: '🔧', section: 'Справочники' },
-  { path: '/welding-gases', label: 'Газы', icon: '💨', section: 'Справочники' },
-  { path: '/welding-wires', label: 'Проволока', icon: '🧵', section: 'Справочники' },
-  { path: '/defects', label: 'Дефекты', icon: '⚠️', section: 'Справочники' },
-  { path: '/models-3d', label: '3D-модели', icon: '📦', section: 'Справочники' },
+  { path: '/robots', label: 'Роботы', section: 'Справочники' },
+  { path: '/welding-equipments', label: 'Оборудование', section: 'Справочники' },
+  { path: '/welding-gases', label: 'Газы',  section: 'Справочники' },
+  { path: '/welding-wires', label: 'Проволока', section: 'Справочники' },
+  { path: '/defects', label: 'Дефекты',  section: 'Справочники' },
+  { path: '/models-3d', label: '3D-модели', section: 'Справочники' },
   // Сварка
-  { path: '/configurations', label: 'Конфигурации', icon: '⚙️', section: 'Сварка' },
-  { path: '/weld-results', label: 'Результаты сварки', icon: '📊', section: 'Сварка' },
+  { path: '/configurations', label: 'Конфигурации',  section: 'Сварка' },
+  { path: '/weld-results', label: 'Результаты сварки',section: 'Сварка' },
   // Персонал
-  { path: '/positions', label: 'Должности', icon: '📋', section: 'Персонал' },
-  { path: '/employees', label: 'Сотрудники', icon: '👷', section: 'Персонал' },
-  { path: '/app-users', label: 'Пользователи', icon: '👤', section: 'Персонал' },
+  { path: '/positions', label: 'Должности',  section: 'Персонал' },
+  { path: '/employees', label: 'Сотрудники',  section: 'Персонал' },
+  { path: '/app-users', label: 'Пользователи',  section: 'Персонал' },
 ];
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
@@ -60,8 +59,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                       `${styles.navItem} ${isActive ? styles.active : ''}`
                     }
                   >
-                    <span className={styles.navIcon}>{item.icon}</span>
-                    <span>{item.label}</span>
+                     <span>{item.label}</span>
                   </NavLink>
                 ))}
               </div>

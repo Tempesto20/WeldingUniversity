@@ -150,15 +150,13 @@ const Model3DManager: React.FC = () => {
                 <td>
                   <button
                     onClick={() => handleOpenDialog(item)}
-                    className={styles.btnSecondary}
-                    style={{ minWidth: 'auto', padding: '6px 12px', marginRight: '8px' }}
+                    className={`${styles.btnSecondary} ${styles.btnTableEdit}`}
                   >
                     Ред.
                   </button>
                   <button
                     onClick={() => handleOpenDeleteDialog(item.modelId)}
-                    className={styles.cancelButton}
-                    style={{ minWidth: 'auto', padding: '6px 12px' }}
+                    className={`${styles.deleteButton} ${styles.btnTableDelete}`}
                   >
                     Удал.
                   </button>
@@ -243,7 +241,7 @@ const Model3DManager: React.FC = () => {
               <p>Вы уверены, что хотите удалить 3D-модель?</p>
               <div className={styles.formActions}>
                 <button onClick={handleCloseDeleteDialog} className={styles.cancelButton}>Отмена</button>
-                <button onClick={handleDelete} className={styles.submitButton} disabled={deleteStatus === 'loading'}>
+                <button onClick={handleDelete} className={styles.deleteButton} disabled={deleteStatus === 'loading'}>
                   {deleteStatus === 'loading' ? 'Удаление...' : 'Удалить'}
                 </button>
               </div>

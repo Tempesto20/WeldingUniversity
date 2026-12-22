@@ -17,7 +17,6 @@ const RobotManager: React.FC = () => {
     (state: RootState) => state.robot
   );
 
-  // Состояния для модальных окон
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedRobot, setSelectedRobot] = useState<any>(null);
   const [formData, setFormData] = useState({
@@ -119,7 +118,6 @@ const RobotManager: React.FC = () => {
         </div>
       </div>
 
-      {/* Таблица */}
       <div className={styles.tableContainer}>
         <table className={styles.dataTable}>
           <thead>
@@ -137,10 +135,16 @@ const RobotManager: React.FC = () => {
                 <td>{robot.robotName}</td>
                 <td>{robot.characteristic || '—'}</td>
                 <td>
-                  <button onClick={() => handleOpenDialog(robot)} className={styles.btnSecondary} style={{ minWidth: 'auto', padding: '6px 12px', marginRight: '8px' }}>
+                  <button
+                    onClick={() => handleOpenDialog(robot)}
+                    className={`${styles.btnSecondary} ${styles.btnTableEdit}`}
+                  >
                     Ред.
                   </button>
-                  <button onClick={() => handleOpenDeleteDialog(robot.robotId)} className={styles.cancelButton} style={{ minWidth: 'auto', padding: '6px 12px' }}>
+                  <button
+                    onClick={() => handleOpenDeleteDialog(robot.robotId)}
+                    className={`${styles.deleteButton} ${styles.btnTableDelete}`}
+                  >
                     Удал.
                   </button>
                 </td>
@@ -150,7 +154,6 @@ const RobotManager: React.FC = () => {
         </table>
       </div>
 
-      {/* Модальное окно добавления/редактирования */}
       {openDialog && (
         <div className={styles.modalOverlay}>
           <div className={styles.modalContent}>
@@ -194,7 +197,6 @@ const RobotManager: React.FC = () => {
         </div>
       )}
 
-      {/* Модальное окно удаления */}
       {openDeleteDialog && (
         <div className={styles.modalOverlay}>
           <div className={styles.modalContent}>
@@ -206,7 +208,7 @@ const RobotManager: React.FC = () => {
               <p>Вы уверены, что хотите удалить робота?</p>
               <div className={styles.formActions}>
                 <button onClick={handleCloseDeleteDialog} className={styles.cancelButton}>Отмена</button>
-                <button onClick={handleDelete} className={styles.submitButton} disabled={deleteStatus === 'loading'}>
+                <button onClick={handleDelete} className={styles.deleteButton} disabled={deleteStatus === 'loading'}>
                   {deleteStatus === 'loading' ? 'Удаление...' : 'Удалить'}
                 </button>
               </div>
@@ -215,7 +217,6 @@ const RobotManager: React.FC = () => {
         </div>
       )}
 
-      {/* Уведомления */}
       {successMessage && (
         <div className={`${styles.notification} ${styles.success}`}>
           <p>{successMessage}</p>

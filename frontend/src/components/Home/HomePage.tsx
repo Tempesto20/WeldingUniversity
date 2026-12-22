@@ -25,7 +25,7 @@ const HomePage: React.FC = () => {
             <p className={styles.cardDesc}>{card.desc}</p>
           </Link>
         ))} */}
-      <h1>ГЛАВНАЯ СТРАНИЦА - АВТОРИЗАЦИИ</h1>
+      <h1>ГЛАВНАЯ СТРАНИЦА - АВТОРИЗАЦИИ  </h1>
       </div>
     </div>
   );
