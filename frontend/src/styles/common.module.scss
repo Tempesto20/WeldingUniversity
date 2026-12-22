@@ -549,3 +549,208 @@ textarea.input {
     }
   }
 }
+
+
+
+
+
+
+
+
+// ===== Карточки результатов сварки =====
+.cardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultCard {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid #eef0f5;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.12);
+    border-color: rgba(102, 126, 234, 0.25);
+  }
+}
+
+.resultCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #fafbff;
+  }
+}
+
+.resultCardSummary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.resultCardId {
+  font-size: 13px;
+  font-weight: 700;
+  color: #667eea;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.resultCardField {
+  font-size: 13px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  b {
+    font-weight: 600;
+    color: #666;
+    margin-right: 4px;
+  }
+}
+
+.resultCardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.resultCardToggle {
+  font-size: 12px;
+  color: #999;
+  margin-left: 4px;
+}
+
+.resultCardBody {
+  padding: 18px 20px;
+  border-top: 1px solid #eef0f5;
+  background: #fafbff;
+}
+
+.resultCardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px 24px;
+}
+
+.resultCardRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  padding: 4px 0;
+  border-bottom: 1px dashed #eef0f5;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.resultCardLabel {
+  color: #888;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+// Адаптивность для карточек
+@media (max-width: 768px) {
+  .resultCardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .resultCardActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .resultCardSummary {
+    gap: 10px;
+  }
+
+  .resultCardField {
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .resultCardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+// ===== Фото в карточке результата =====
+.resultCardPhoto {
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f0f2f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e8eaf2;
+}
+
+.resultCardPhotoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.resultCardPhotoPlaceholder {
+  font-size: 48px;
+  color: #c0c6d8;
+  user-select: none;
+}
+
+// ===== Большое фото в развёрнутой карточке =====
+.resultCardPhotoLarge {
+  width: 400px;
+  height: 400px;
+  margin: 0 auto 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f0f2f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e8eaf2;
+}
+
+.resultCardPhotoLargeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.resultCardPhotoPlaceholderLarge {
+  font-size: 96px;
+  color: #c0c6d8;
+  user-select: none;
+}
