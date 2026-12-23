@@ -8,6 +8,7 @@ import {
   deleteWeldingGase,
   clearSuccessMessage,
   resetDeleteStatus,
+  clearError,
 } from '../../redux/slices/weldingGaseSlice';
 import styles from '../../styles/common.module.scss';
 
@@ -28,6 +29,7 @@ const WeldingGaseManager: React.FC = () => {
   }, [dispatch]);
 
   const handleOpenDialog = (item?: any) => {
+    console.log('[WeldingGaseManager] handleOpenDialog item:', item);
     if (item) {
       setSelected(item);
       setFormData({
@@ -50,13 +52,20 @@ const WeldingGaseManager: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    console.log('[WeldingGaseManager] input change:', name, value);
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = () => {
+    console.log('[WeldingGaseManager] handleSubmit formData:', formData, 'selected:', selected);
     if (selected) {
+      console.log('[WeldingGaseManager] dispatching updateWeldingGase:', {
+        id: selected.gasId,
+        ...formData,
+      });
       dispatch(updateWeldingGase({ id: selected.gasId, ...formData }));
     } else {
+      console.log('[WeldingGaseManager] dispatching createWeldingGase:', formData);
       dispatch(createWeldingGase(formData));
     }
     handleCloseDialog();
@@ -81,6 +90,7 @@ const WeldingGaseManager: React.FC = () => {
 
   const handleCloseSnackbar = () => {
     dispatch(clearSuccessMessage());
+    dispatch(clearError());
     if (deleteStatus === 'succeeded') {
       dispatch(resetDeleteStatus());
     }
@@ -218,9 +228,9 @@ const WeldingGaseManager: React.FC = () => {
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
-      {deleteStatus === 'failed' && (
+      {error && (
         <div className={`${styles.notification} ${styles.error}`}>
-          <p>{error || 'Ошибка при удалении'}</p>
+          <p>{error}</p>
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
