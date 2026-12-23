@@ -28,7 +28,9 @@ const initialState: WeldingWireState = {
 export const fetchWeldingWires = createAsyncThunk(
   'weldingWire/fetchStatus',
   async () => {
+    console.log('[weldingWireSlice] fetchWeldingWires → GET', `${API_BASE_URL}/welding-wire`);
     const { data } = await axios.get<WeldingWire[]>(`${API_BASE_URL}/welding-wire`);
+    console.log('[weldingWireSlice] fetchWeldingWires OK:', data);
     return data;
   }
 );
@@ -36,7 +38,9 @@ export const fetchWeldingWires = createAsyncThunk(
 export const createWeldingWire = createAsyncThunk(
   'weldingWire/createStatus',
   async (dto: { wireName: string; characteristic?: string | null }) => {
+    console.log('[weldingWireSlice] createWeldingWire → POST', `${API_BASE_URL}/welding-wire`, dto);
     const { data } = await axios.post<WeldingWire>(`${API_BASE_URL}/welding-wire`, dto);
+    console.log('[weldingWireSlice] createWeldingWire OK:', data);
     return data;
   }
 );
@@ -44,15 +48,28 @@ export const createWeldingWire = createAsyncThunk(
 export const updateWeldingWire = createAsyncThunk(
   'weldingWire/updateStatus',
   async ({ id, ...updateData }: { id: number; wireName?: string; characteristic?: string | null }) => {
-    const { data } = await axios.patch<WeldingWire>(`${API_BASE_URL}/welding-wire/${id}`, updateData);
-    return data;
+    console.log('[weldingWireSlice] updateWeldingWire → PATCH', `${API_BASE_URL}/welding-wire/${id}`, updateData);
+    try {
+      const { data } = await axios.patch<WeldingWire>(`${API_BASE_URL}/welding-wire/${id}`, updateData);
+      console.log('[weldingWireSlice] updateWeldingWire OK:', data);
+      return data;
+    } catch (err: any) {
+      console.error('[weldingWireSlice] updateWeldingWire ERROR:', {
+        message: err?.message,
+        status: err?.response?.status,
+        data: err?.response?.data,
+      });
+      throw err;
+    }
   }
 );
 
 export const deleteWeldingWire = createAsyncThunk(
   'weldingWire/deleteStatus',
   async (id: number) => {
+    console.log('[weldingWireSlice] deleteWeldingWire → DELETE', `${API_BASE_URL}/welding-wire/${id}`);
     await axios.delete(`${API_BASE_URL}/welding-wire/${id}`);
+    console.log('[weldingWireSlice] deleteWeldingWire OK:', id);
     return id;
   }
 );
@@ -84,17 +101,25 @@ const weldingWireSlice = createSlice({
       .addCase(fetchWeldingWires.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.error.message || 'Ошибка загрузки проволоки';
+        console.error('[weldingWireSlice] fetchWeldingWires REJECTED:', state.error);
       })
       .addCase(createWeldingWire.fulfilled, (state, action: PayloadAction<WeldingWire>) => {
+        console.log('[weldingWireSlice] createWeldingWire.fulfilled payload:', action.payload);
         state.wires.push(action.payload);
         state.successMessage = 'Проволока успешно добавлена';
       })
       .addCase(updateWeldingWire.fulfilled, (state, action: PayloadAction<WeldingWire>) => {
+        console.log('[weldingWireSlice] updateWeldingWire.fulfilled payload:', action.payload);
         const index = state.wires.findIndex((w) => w.wireId === action.payload.wireId);
+        console.log('[weldingWireSlice] updateWeldingWire index:', index);
         if (index !== -1) {
           state.wires[index] = action.payload;
         }
         state.successMessage = 'Проволока успешно обновлена';
+      })
+      .addCase(updateWeldingWire.rejected, (state, action) => {
+        state.error = action.error.message || 'Ошибка при обновлении проволоки';
+        console.error('[weldingWireSlice] updateWeldingWire REJECTED:', action.error);
       })
       .addCase(deleteWeldingWire.pending, (state) => {
         state.deleteStatus = 'loading';

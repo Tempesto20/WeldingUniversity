@@ -8,6 +8,7 @@ import {
   deleteWeldingWire,
   clearSuccessMessage,
   resetDeleteStatus,
+  clearError,
 } from '../../redux/slices/weldingWireSlice';
 import styles from '../../styles/common.module.scss';
 
@@ -28,6 +29,7 @@ const WeldingWireManager: React.FC = () => {
   }, [dispatch]);
 
   const handleOpenDialog = (item?: any) => {
+    console.log('[WeldingWireManager] handleOpenDialog item:', item);
     if (item) {
       setSelected(item);
       setFormData({
@@ -50,13 +52,20 @@ const WeldingWireManager: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    console.log('[WeldingWireManager] input change:', name, value);
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = () => {
+    console.log('[WeldingWireManager] handleSubmit formData:', formData, 'selected:', selected);
     if (selected) {
+      console.log('[WeldingWireManager] dispatching updateWeldingWire:', {
+        id: selected.wireId,
+        ...formData,
+      });
       dispatch(updateWeldingWire({ id: selected.wireId, ...formData }));
     } else {
+      console.log('[WeldingWireManager] dispatching createWeldingWire:', formData);
       dispatch(createWeldingWire(formData));
     }
     handleCloseDialog();
@@ -81,6 +90,7 @@ const WeldingWireManager: React.FC = () => {
 
   const handleCloseSnackbar = () => {
     dispatch(clearSuccessMessage());
+    dispatch(clearError());
     if (deleteStatus === 'succeeded') {
       dispatch(resetDeleteStatus());
     }
@@ -218,9 +228,9 @@ const WeldingWireManager: React.FC = () => {
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
-      {deleteStatus === 'failed' && (
+      {error && (
         <div className={`${styles.notification} ${styles.error}`}>
-          <p>{error || 'Ошибка при удалении'}</p>
+          <p>{error}</p>
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
