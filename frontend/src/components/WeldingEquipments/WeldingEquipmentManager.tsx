@@ -8,6 +8,7 @@ import {
   deleteWeldingEquipment,
   clearSuccessMessage,
   resetDeleteStatus,
+  clearError,
 } from '../../redux/slices/weldingEquipmentSlice';
 import styles from '../../styles/common.module.scss';
 
@@ -28,6 +29,7 @@ const WeldingEquipmentManager: React.FC = () => {
   }, [dispatch]);
 
   const handleOpenDialog = (item?: any) => {
+    console.log('[WeldingEquipmentManager] handleOpenDialog item:', item);
     if (item) {
       setSelected(item);
       setFormData({
@@ -50,13 +52,20 @@ const WeldingEquipmentManager: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    console.log('[WeldingEquipmentManager] input change:', name, value);
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = () => {
+    console.log('[WeldingEquipmentManager] handleSubmit formData:', formData, 'selected:', selected);
     if (selected) {
+      console.log('[WeldingEquipmentManager] dispatching updateWeldingEquipment:', {
+        id: selected.equipmentId,
+        ...formData,
+      });
       dispatch(updateWeldingEquipment({ id: selected.equipmentId, ...formData }));
     } else {
+      console.log('[WeldingEquipmentManager] dispatching createWeldingEquipment:', formData);
       dispatch(createWeldingEquipment(formData));
     }
     handleCloseDialog();
@@ -81,6 +90,7 @@ const WeldingEquipmentManager: React.FC = () => {
 
   const handleCloseSnackbar = () => {
     dispatch(clearSuccessMessage());
+    dispatch(clearError());
     if (deleteStatus === 'succeeded') {
       dispatch(resetDeleteStatus());
     }
@@ -216,9 +226,9 @@ const WeldingEquipmentManager: React.FC = () => {
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
-      {deleteStatus === 'failed' && (
+      {error && (
         <div className={`${styles.notification} ${styles.error}`}>
-          <p>{error || 'Ошибка при удалении'}</p>
+          <p>{error}</p>
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}

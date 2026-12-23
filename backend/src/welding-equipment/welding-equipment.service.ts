@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { WeldingEquipment } from './welding-equipment.entity';
@@ -13,12 +13,14 @@ export class WeldingEquipmentService {
   ) {}
 
   async findAll(): Promise<WeldingEquipment[]> {
+    console.log('[WeldingEquipmentService] findAll');
     return this.weldingEquipmentRepository.find({
       order: { equipmentId: 'ASC' },
     });
   }
 
   async findOne(id: number): Promise<WeldingEquipment> {
+    console.log('[WeldingEquipmentService] findOne', id);
     const equipment = await this.weldingEquipmentRepository.findOne({
       where: { equipmentId: id },
     });
@@ -35,32 +37,67 @@ export class WeldingEquipmentService {
   async create(
     createWeldingEquipmentDto: CreateWeldingEquipmentDto,
   ): Promise<WeldingEquipment> {
+    console.log('[WeldingEquipmentService] create', createWeldingEquipmentDto);
+
     const equipment = this.weldingEquipmentRepository.create({
       equipmentName: createWeldingEquipmentDto.equipmentName,
       characteristic: createWeldingEquipmentDto.characteristic ?? null,
     });
 
-    return this.weldingEquipmentRepository.save(equipment);
+    const saved = await this.weldingEquipmentRepository.save(equipment);
+    console.log('[WeldingEquipmentService] create saved:', saved);
+
+    const result = await this.findOne(saved.equipmentId);
+    console.log('[WeldingEquipmentService] create result:', result);
+    return result;
   }
 
   async update(
     id: number,
     updateWeldingEquipmentDto: UpdateWeldingEquipmentDto,
   ): Promise<WeldingEquipment> {
+    console.log('[WeldingEquipmentService] update START', {
+      id,
+      updateWeldingEquipmentDto,
+    });
+
     const equipment = await this.findOne(id);
+    console.log('[WeldingEquipmentService] update found:', equipment);
+
+    const patch: Partial<WeldingEquipment> = {};
 
     if (updateWeldingEquipmentDto.equipmentName !== undefined) {
       equipment.equipmentName = updateWeldingEquipmentDto.equipmentName;
+      patch.equipmentName = updateWeldingEquipmentDto.equipmentName;
     }
     if (updateWeldingEquipmentDto.characteristic !== undefined) {
       equipment.characteristic = updateWeldingEquipmentDto.characteristic;
+      patch.characteristic = updateWeldingEquipmentDto.characteristic;
     }
 
-    return this.weldingEquipmentRepository.save(equipment);
+    await this.weldingEquipmentRepository.save(equipment);
+
+    // Явный UPDATE, чтобы гарантировать запись изменений
+    if (Object.keys(patch).length > 0) {
+      await this.weldingEquipmentRepository.update(id, patch);
+      console.log('[WeldingEquipmentService] explicit update done:', patch);
+    }
+
+    const result = await this.findOne(id);
+    console.log('[WeldingEquipmentService] update result:', result);
+    return result;
   }
 
   async remove(id: number): Promise<void> {
+    console.log('[WeldingEquipmentService] remove', id);
     const equipment = await this.findOne(id);
-    await this.weldingEquipmentRepository.remove(equipment);
+
+    try {
+      await this.weldingEquipmentRepository.remove(equipment);
+    } catch (error) {
+      throw new BadRequestException(
+        'Невозможно удалить оборудование: на него ссылаются другие записи',
+      );
+    }
   }
 }
