@@ -8,6 +8,7 @@ import {
   deletePosition,
   clearSuccessMessage,
   resetDeleteStatus,
+  clearError,
 } from '../../redux/slices/positionSlice';
 import styles from '../../styles/common.module.scss';
 
@@ -28,6 +29,7 @@ const PositionManager: React.FC = () => {
   }, [dispatch]);
 
   const handleOpenDialog = (position?: any) => {
+    console.log('[PositionManager] handleOpenDialog position:', position);
     if (position) {
       setSelectedPosition(position);
       setFormData({ positionName: position.positionName || '' });
@@ -45,13 +47,20 @@ const PositionManager: React.FC = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    console.log('[PositionManager] input change:', name, value);
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = () => {
+    console.log('[PositionManager] handleSubmit formData:', formData, 'selected:', selectedPosition);
     if (selectedPosition) {
+      console.log('[PositionManager] dispatching updatePosition:', {
+        id: selectedPosition.positionId,
+        ...formData,
+      });
       dispatch(updatePosition({ id: selectedPosition.positionId, ...formData }));
     } else {
+      console.log('[PositionManager] dispatching createPosition:', formData);
       dispatch(createPosition(formData));
     }
     handleCloseDialog();
@@ -76,6 +85,7 @@ const PositionManager: React.FC = () => {
 
   const handleCloseSnackbar = () => {
     dispatch(clearSuccessMessage());
+    dispatch(clearError());
     if (deleteStatus === 'succeeded') {
       dispatch(resetDeleteStatus());
     }
@@ -200,9 +210,9 @@ const PositionManager: React.FC = () => {
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
-      {deleteStatus === 'failed' && (
+      {error && (
         <div className={`${styles.notification} ${styles.error}`}>
-          <p>{error || 'Ошибка при удалении'}</p>
+          <p>{error}</p>
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
