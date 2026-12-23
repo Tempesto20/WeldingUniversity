@@ -8,6 +8,7 @@ import {
   deleteModel3D,
   clearSuccessMessage,
   resetDeleteStatus,
+  clearError,
 } from '../../redux/slices/model3DSlice';
 import styles from '../../styles/common.module.scss';
 
@@ -33,6 +34,7 @@ const Model3DManager: React.FC = () => {
   }, [dispatch]);
 
   const handleOpenDialog = (item?: any) => {
+    console.log('[Model3DManager] handleOpenDialog item:', item);
     if (item) {
       setSelected(item);
       setFormData({
@@ -62,13 +64,20 @@ const Model3DManager: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    console.log('[Model3DManager] input change:', name, value);
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = () => {
+    console.log('[Model3DManager] handleSubmit formData:', formData, 'selected:', selected);
     if (selected) {
+      console.log('[Model3DManager] dispatching updateModel3D:', {
+        id: selected.modelId,
+        ...formData,
+      });
       dispatch(updateModel3D({ id: selected.modelId, ...formData }));
     } else {
+      console.log('[Model3DManager] dispatching createModel3D:', formData);
       dispatch(createModel3D(formData));
     }
     handleCloseDialog();
@@ -93,6 +102,7 @@ const Model3DManager: React.FC = () => {
 
   const handleCloseSnackbar = () => {
     dispatch(clearSuccessMessage());
+    dispatch(clearError());
     if (deleteStatus === 'succeeded') {
       dispatch(resetDeleteStatus());
     }
@@ -256,9 +266,9 @@ const Model3DManager: React.FC = () => {
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
-      {deleteStatus === 'failed' && (
+      {error && (
         <div className={`${styles.notification} ${styles.error}`}>
-          <p>{error || 'Ошибка при удалении'}</p>
+          <p>{error}</p>
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
