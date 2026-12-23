@@ -8,6 +8,7 @@ import {
   deleteDefect,
   clearSuccessMessage,
   resetDeleteStatus,
+  clearError,
 } from '../../redux/slices/defectSlice';
 import styles from '../../styles/common.module.scss';
 
@@ -28,6 +29,7 @@ const DefectManager: React.FC = () => {
   }, [dispatch]);
 
   const handleOpenDialog = (item?: any) => {
+    console.log('[DefectManager] handleOpenDialog item:', item);
     if (item) {
       setSelected(item);
       setFormData({ defectType: item.defectType || '' });
@@ -45,13 +47,20 @@ const DefectManager: React.FC = () => {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    console.log('[DefectManager] input change:', name, value);
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = () => {
+    console.log('[DefectManager] handleSubmit formData:', formData, 'selected:', selected);
     if (selected) {
+      console.log('[DefectManager] dispatching updateDefect:', {
+        id: selected.defectId,
+        ...formData,
+      });
       dispatch(updateDefect({ id: selected.defectId, ...formData }));
     } else {
+      console.log('[DefectManager] dispatching createDefect:', formData);
       dispatch(createDefect(formData));
     }
     handleCloseDialog();
@@ -76,6 +85,7 @@ const DefectManager: React.FC = () => {
 
   const handleCloseSnackbar = () => {
     dispatch(clearSuccessMessage());
+    dispatch(clearError());
     if (deleteStatus === 'succeeded') {
       dispatch(resetDeleteStatus());
     }
@@ -200,9 +210,9 @@ const DefectManager: React.FC = () => {
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
-      {deleteStatus === 'failed' && (
+      {error && (
         <div className={`${styles.notification} ${styles.error}`}>
-          <p>{error || 'Ошибка при удалении'}</p>
+          <p>{error}</p>
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}

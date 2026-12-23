@@ -27,7 +27,9 @@ const initialState: DefectState = {
 export const fetchDefects = createAsyncThunk(
   'defect/fetchStatus',
   async () => {
+    console.log('[defectSlice] fetchDefects → GET', `${API_BASE_URL}/defect`);
     const { data } = await axios.get<Defect[]>(`${API_BASE_URL}/defect`);
+    console.log('[defectSlice] fetchDefects OK:', data);
     return data;
   }
 );
@@ -35,7 +37,9 @@ export const fetchDefects = createAsyncThunk(
 export const createDefect = createAsyncThunk(
   'defect/createStatus',
   async (dto: { defectType: string }) => {
+    console.log('[defectSlice] createDefect → POST', `${API_BASE_URL}/defect`, dto);
     const { data } = await axios.post<Defect>(`${API_BASE_URL}/defect`, dto);
+    console.log('[defectSlice] createDefect OK:', data);
     return data;
   }
 );
@@ -43,15 +47,28 @@ export const createDefect = createAsyncThunk(
 export const updateDefect = createAsyncThunk(
   'defect/updateStatus',
   async ({ id, ...updateData }: { id: number; defectType?: string }) => {
-    const { data } = await axios.patch<Defect>(`${API_BASE_URL}/defect/${id}`, updateData);
-    return data;
+    console.log('[defectSlice] updateDefect → PATCH', `${API_BASE_URL}/defect/${id}`, updateData);
+    try {
+      const { data } = await axios.patch<Defect>(`${API_BASE_URL}/defect/${id}`, updateData);
+      console.log('[defectSlice] updateDefect OK:', data);
+      return data;
+    } catch (err: any) {
+      console.error('[defectSlice] updateDefect ERROR:', {
+        message: err?.message,
+        status: err?.response?.status,
+        data: err?.response?.data,
+      });
+      throw err;
+    }
   }
 );
 
 export const deleteDefect = createAsyncThunk(
   'defect/deleteStatus',
   async (id: number) => {
+    console.log('[defectSlice] deleteDefect → DELETE', `${API_BASE_URL}/defect/${id}`);
     await axios.delete(`${API_BASE_URL}/defect/${id}`);
+    console.log('[defectSlice] deleteDefect OK:', id);
     return id;
   }
 );
@@ -83,17 +100,25 @@ const defectSlice = createSlice({
       .addCase(fetchDefects.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.error.message || 'Ошибка загрузки дефектов';
+        console.error('[defectSlice] fetchDefects REJECTED:', state.error);
       })
       .addCase(createDefect.fulfilled, (state, action: PayloadAction<Defect>) => {
+        console.log('[defectSlice] createDefect.fulfilled payload:', action.payload);
         state.defects.push(action.payload);
         state.successMessage = 'Дефект успешно добавлен';
       })
       .addCase(updateDefect.fulfilled, (state, action: PayloadAction<Defect>) => {
+        console.log('[defectSlice] updateDefect.fulfilled payload:', action.payload);
         const index = state.defects.findIndex((d) => d.defectId === action.payload.defectId);
+        console.log('[defectSlice] updateDefect index:', index);
         if (index !== -1) {
           state.defects[index] = action.payload;
         }
         state.successMessage = 'Дефект успешно обновлён';
+      })
+      .addCase(updateDefect.rejected, (state, action) => {
+        state.error = action.error.message || 'Ошибка при обновлении дефекта';
+        console.error('[defectSlice] updateDefect REJECTED:', action.error);
       })
       .addCase(deleteDefect.pending, (state) => {
         state.deleteStatus = 'loading';

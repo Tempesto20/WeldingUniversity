@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Defect } from './defect.entity';
@@ -13,12 +17,14 @@ export class DefectService {
   ) {}
 
   async findAll(): Promise<Defect[]> {
+    console.log('[DefectService] findAll');
     return this.defectRepository.find({
       order: { defectId: 'ASC' },
     });
   }
 
   async findOne(id: number): Promise<Defect> {
+    console.log('[DefectService] findOne', id);
     const defect = await this.defectRepository.findOne({
       where: { defectId: id },
     });
@@ -31,25 +37,58 @@ export class DefectService {
   }
 
   async create(createDefectDto: CreateDefectDto): Promise<Defect> {
+    console.log('[DefectService] create', createDefectDto);
+
     const defect = this.defectRepository.create({
       defectType: createDefectDto.defectType,
     });
 
-    return this.defectRepository.save(defect);
+    const saved = await this.defectRepository.save(defect);
+    console.log('[DefectService] create saved:', saved);
+
+    const result = await this.findOne(saved.defectId);
+    console.log('[DefectService] create result:', result);
+    return result;
   }
 
   async update(id: number, updateDefectDto: UpdateDefectDto): Promise<Defect> {
+    console.log('[DefectService] update START', {
+      id,
+      updateDefectDto,
+    });
+
     const defect = await this.findOne(id);
+    console.log('[DefectService] update found:', defect);
+
+    const patch: Partial<Defect> = {};
 
     if (updateDefectDto.defectType !== undefined) {
       defect.defectType = updateDefectDto.defectType;
+      patch.defectType = updateDefectDto.defectType;
     }
 
-    return this.defectRepository.save(defect);
+    await this.defectRepository.save(defect);
+
+    if (Object.keys(patch).length > 0) {
+      await this.defectRepository.update(id, patch);
+      console.log('[DefectService] explicit update done:', patch);
+    }
+
+    const result = await this.findOne(id);
+    console.log('[DefectService] update result:', result);
+    return result;
   }
 
   async remove(id: number): Promise<void> {
+    console.log('[DefectService] remove', id);
     const defect = await this.findOne(id);
-    await this.defectRepository.remove(defect);
+
+    try {
+      await this.defectRepository.remove(defect);
+    } catch (error) {
+      throw new BadRequestException(
+        'Невозможно удалить дефект: на него ссылаются результаты сварки',
+      );
+    }
   }
 }
