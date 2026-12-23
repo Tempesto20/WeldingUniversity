@@ -8,6 +8,7 @@ import {
   deleteEmployee,
   clearSuccessMessage,
   resetDeleteStatus,
+  clearError,
 } from '../../redux/slices/employeeSlice';
 import { fetchPositions } from '../../redux/slices/positionSlice';
 import styles from '../../styles/common.module.scss';
@@ -31,6 +32,7 @@ const EmployeeManager: React.FC = () => {
   }, [dispatch]);
 
   const handleOpenDialog = (item?: any) => {
+    console.log('[EmployeeManager] handleOpenDialog item:', item);
     if (item) {
       setSelected(item);
       setFormData({
@@ -53,6 +55,7 @@ const EmployeeManager: React.FC = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
+    console.log('[EmployeeManager] input change:', name, value);
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -61,9 +64,12 @@ const EmployeeManager: React.FC = () => {
       fullName: formData.fullName,
       positionId: parseInt(formData.positionId),
     };
+    console.log('[EmployeeManager] handleSubmit payload:', payload, 'selected:', selected);
     if (selected) {
+      console.log('[EmployeeManager] dispatching updateEmployee:', { id: selected.employeeId, ...payload });
       dispatch(updateEmployee({ id: selected.employeeId, ...payload }));
     } else {
+      console.log('[EmployeeManager] dispatching createEmployee:', payload);
       dispatch(createEmployee(payload));
     }
     handleCloseDialog();
@@ -88,6 +94,7 @@ const EmployeeManager: React.FC = () => {
 
   const handleCloseSnackbar = () => {
     dispatch(clearSuccessMessage());
+    dispatch(clearError());
     if (deleteStatus === 'succeeded') {
       dispatch(resetDeleteStatus());
     }
@@ -231,9 +238,9 @@ const EmployeeManager: React.FC = () => {
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}
-      {deleteStatus === 'failed' && (
+      {error && (
         <div className={`${styles.notification} ${styles.error}`}>
-          <p>{error || 'Ошибка при удалении'}</p>
+          <p>{error}</p>
           <button onClick={handleCloseSnackbar} className={styles.notificationClose}>×</button>
         </div>
       )}

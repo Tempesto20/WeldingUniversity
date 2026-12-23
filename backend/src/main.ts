@@ -13,13 +13,15 @@ async function bootstrap() {
 
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true, // удаляет поля, не описанные в DTO
-      forbidNonWhitelisted: true, // 400, если пришло лишнее поле
-      transform: true, // автоматически преобразует типы
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
       transformOptions: { enableImplicitConversion: true },
     }),
   );
 
-  await app.listen(3000);
+  const port = 3000;
+  await app.listen(port);
+  console.log(`[bootstrap] Backend listening on http://localhost:${port}`);
 }
 bootstrap();
