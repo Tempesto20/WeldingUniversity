@@ -4,7 +4,6 @@
 // ============================================================
 
 // ===== Контейнер страницы =====
-// Без градиента на весь экран — фон уже задан в .layout
 .pageContainer {
   padding: 24px;
   max-width: 1400px;
@@ -13,8 +12,6 @@
 }
 
 // ===== Панель действий над таблицей =====
-// Заголовок страницы теперь в шапке, поэтому .pageHeader — это
-// компактная панель с кнопками (Обновить / Добавить).
 .pageHeader {
   display: flex;
   align-items: center;
@@ -23,7 +20,6 @@
   margin-bottom: 20px;
   flex-wrap: wrap;
 
-  // Если где-то остался <h1> внутри .pageHeader — стилизуем скромно
   h1 {
     margin: 0 auto 0 0;
     font-size: 20px;
@@ -252,7 +248,7 @@
   }
 }
 
-// ===== Поля ввода (input / textarea / select) =====
+// ===== Поля ввода =====
 .input,
 .select {
   width: 100%;
@@ -288,14 +284,12 @@
   }
 }
 
-// textarea
 textarea.input {
   resize: vertical;
   min-height: 88px;
   line-height: 1.5;
 }
 
-// select
 .select {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -447,7 +441,7 @@ textarea.input {
   margin-right: 8px;
 }
 
-// ===== Широкая модалка (для WeldResult) =====
+// ===== Широкая модалка =====
 .modalContentWide {
   max-width: 900px;
 }
@@ -549,13 +543,6 @@ textarea.input {
     }
   }
 }
-
-
-
-
-
-
-
 
 // ===== Карточки результатов сварки =====
 .cardsList {
@@ -670,37 +657,6 @@ textarea.input {
   flex-shrink: 0;
 }
 
-// Адаптивность для карточек
-@media (max-width: 768px) {
-  .resultCardHeader {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .resultCardActions {
-    width: 100%;
-    justify-content: flex-end;
-  }
-
-  .resultCardSummary {
-    gap: 10px;
-  }
-
-  .resultCardField {
-    font-size: 12px;
-    white-space: normal;
-  }
-
-  .resultCardGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-
-
-
 // ===== Фото в карточке результата =====
 .resultCardPhoto {
   width: 200px;
@@ -732,7 +688,7 @@ textarea.input {
 .resultCardPhotoLarge {
   width: 400px;
   height: 400px;
-  margin: 0 auto 18px;
+  flex-shrink: 0;
   border-radius: 14px;
   overflow: hidden;
   background: #f0f2f8;
@@ -753,4 +709,56 @@ textarea.input {
   font-size: 96px;
   color: #c0c6d8;
   user-select: none;
+}
+
+// ===== Развёрнутая карточка: фото слева, инфо справа =====
+.resultCardExpanded {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.resultCardExpanded .resultCardGrid {
+  flex: 1;
+  min-width: 0;
+}
+
+// ===== Адаптивность карточек =====
+@media (max-width: 768px) {
+  .resultCardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .resultCardActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .resultCardSummary {
+    gap: 10px;
+  }
+
+  .resultCardField {
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .resultCardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resultCardExpanded {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .resultCardPhotoLarge {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+  }
 }

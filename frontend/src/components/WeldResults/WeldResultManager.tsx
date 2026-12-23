@@ -14,6 +14,7 @@ import { fetchModels3D } from '../../redux/slices/model3DSlice';
 import { fetchEmployees } from '../../redux/slices/employeeSlice';
 import { fetchDefects } from '../../redux/slices/defectSlice';
 import styles from '../../styles/common.module.scss';
+import ResultPhoto from './ResultPhoto';
 
 // Базовый URL backend (порт — тот, на котором запущен NestJS)
 const API_URL = 'http://localhost:5000';
@@ -399,17 +400,11 @@ const WeldResultManager: React.FC = () => {
                 className={styles.resultCardHeader}
                 onClick={() => toggleExpand(item.resultId)}
               >
-                <div className={styles.resultCardPhoto}>
-                  {item.resultPhotoPath ? (
-                    <img
-                      src={item.resultPhotoPath}
-                      alt={`Результат #${item.resultId}`}
-                      className={styles.resultCardPhotoImg}
-                    />
-                  ) : (
-                    <span className={styles.resultCardPhotoPlaceholder}>📷</span>
-                  )}
-                </div>
+                <ResultPhoto
+                  src={item.resultPhotoPath}
+                  alt={`Результат #${item.resultId}`}
+                  size="small"
+                />
 
                 <div className={styles.resultCardSummary}>
                   <span className={styles.resultCardId}>#{item.resultId}</span>
@@ -458,218 +453,214 @@ const WeldResultManager: React.FC = () => {
 
               {isExpanded && (
                 <div className={styles.resultCardBody}>
-                  <div className={styles.resultCardPhotoLarge}>
-                    {item.resultPhotoPath ? (
-                      <img
-                        src={item.resultPhotoPath}
-                        alt={`Результат #${item.resultId}`}
-                        className={styles.resultCardPhotoLargeImg}
-                      />
-                    ) : (
-                      <span className={styles.resultCardPhotoPlaceholderLarge}>📷</span>
-                    )}
-                  </div>
+                  <div className={styles.resultCardExpanded}>
+                    <ResultPhoto
+                      src={item.resultPhotoPath}
+                      alt={`Результат #${item.resultId}`}
+                      size="large"
+                    />
 
-                  <div className={styles.resultCardGrid}>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Конфигурация</span>
-                      <span>{item.configuration?.configurationName || `#${item.configurationId}`}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>3D-модель</span>
-                      <span>{item.model?.modelName || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Сотрудник</span>
-                      <span>{item.employee?.fullName || `#${item.employeeId}`}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Сварщик</span>
-                      <span>{item.welder?.fullName || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Дефект</span>
-                      <span>{item.defect?.defectType || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Тип соединения</span>
-                      <span>{item.jointType}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Толщина металла</span>
-                      <span>{item.metalThickness}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Тип шва</span>
-                      <span>{item.weldType}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Размер катета</span>
-                      <span>{item.filletSize || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Тип параметров сварщика</span>
-                      <span>{item.welderParamType}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Ток сварщика</span>
-                      <span>{item.welderCurrent}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Скорость сварки</span>
-                      <span>{item.weldSpeed || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Макс. вращение</span>
-                      <span>{item.maxRotation || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Фильтр низких частот</span>
-                      <span>{item.lowPassFilter || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Поиск касанием</span>
-                      <span>{item.enableTouchBasedSearch ? 'Да' : 'Нет'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Старт дуги: время</span>
-                      <span>{item.startArcTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Старт дуги: ток</span>
-                      <span>{item.startArcCurrentAmperage || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Старт дуги: напряжение</span>
-                      <span>{item.startArcVoltage || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Старт: газ</span>
-                      <span>{item.startGasTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Старт: рампа</span>
-                      <span>{item.startRampUpTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Рабочая дуга: время</span>
-                      <span>{item.workArcTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Рабочая дуга: ток</span>
-                      <span>{item.workArcCurrentAmperage || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Рабочая дуга: напряжение</span>
-                      <span>{item.workArcVoltage || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Рабочая: газ</span>
-                      <span>{item.workGasTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Рабочая: рампа</span>
-                      <span>{item.workRampUpTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Конец дуги: время</span>
-                      <span>{item.endArcTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Конец дуги: ток</span>
-                      <span>{item.endArcCurrentAmperage || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Конец дуги: напряжение</span>
-                      <span>{item.endArcVoltage || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Конец: газ</span>
-                      <span>{item.endGasTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Конец: рампа</span>
-                      <span>{item.endRampUpTime || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Колебания</span>
-                      <span>{item.weaving ? 'Да' : 'Нет'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Метод колебаний</span>
-                      <span>{item.weavingMethod || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Амплитуда L</span>
-                      <span>{item.swingLAmplitude || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Амплитуда R</span>
-                      <span>{item.swingRAmplitude || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Частота колебаний</span>
-                      <span>{item.weaveFreq || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Задержка слева</span>
-                      <span>{item.leftDwell || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Задержка справа</span>
-                      <span>{item.rightDwell || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Отслеживание дуги</span>
-                      <span>{item.enableArcTracking ? 'Да' : 'Нет'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Без боковой коррекции</span>
-                      <span>{item.noLateralCorrection ? 'Да' : 'Нет'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Без вертикальной коррекции</span>
-                      <span>{item.noVerticalCorrection ? 'Да' : 'Нет'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Макс. верт. угол коррекции</span>
-                      <span>{item.maxVerticalCorrAngle || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Макс. бок. угол коррекции</span>
-                      <span>{item.maxLateralCorrAngle || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Верт. лимит смещения</span>
-                      <span>{item.verticalOffsetLimit || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Бок. лимит смещения</span>
-                      <span>{item.lateralOffsetLimit || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Компенсация тока L/R</span>
-                      <span>{item.leftAndRightCurrentComp || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Комментарий</span>
-                      <span>{item.comment || '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Оценка сварщика</span>
-                      <span>{item.qualityScoreWelder ?? '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Оценка ОТК</span>
-                      <span>{item.qualityScoreOtk ?? '—'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Металл очищен</span>
-                      <span>{item.isMetalCleaned ? 'Да' : 'Нет'}</span>
-                    </div>
-                    <div className={styles.resultCardRow}>
-                      <span className={styles.resultCardLabel}>Дата сварки</span>
-                      <span>{item.weldingDate}</span>
+                    <div className={styles.resultCardGrid}>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Конфигурация</span>
+                        <span>{item.configuration?.configurationName || `#${item.configurationId}`}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>3D-модель</span>
+                        <span>{item.model?.modelName || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Сотрудник</span>
+                        <span>{item.employee?.fullName || `#${item.employeeId}`}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Сварщик</span>
+                        <span>{item.welder?.fullName || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Дефект</span>
+                        <span>{item.defect?.defectType || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Тип соединения</span>
+                        <span>{item.jointType}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Толщина металла</span>
+                        <span>{item.metalThickness}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Тип шва</span>
+                        <span>{item.weldType}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Размер катета</span>
+                        <span>{item.filletSize || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Тип параметров сварщика</span>
+                        <span>{item.welderParamType}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Ток сварщика</span>
+                        <span>{item.welderCurrent}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Скорость сварки</span>
+                        <span>{item.weldSpeed || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Макс. вращение</span>
+                        <span>{item.maxRotation || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Фильтр низких частот</span>
+                        <span>{item.lowPassFilter || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Поиск касанием</span>
+                        <span>{item.enableTouchBasedSearch ? 'Да' : 'Нет'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Старт дуги: время</span>
+                        <span>{item.startArcTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Старт дуги: ток</span>
+                        <span>{item.startArcCurrentAmperage || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Старт дуги: напряжение</span>
+                        <span>{item.startArcVoltage || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Старт: газ</span>
+                        <span>{item.startGasTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Старт: рампа</span>
+                        <span>{item.startRampUpTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Рабочая дуга: время</span>
+                        <span>{item.workArcTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Рабочая дуга: ток</span>
+                        <span>{item.workArcCurrentAmperage || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Рабочая дуга: напряжение</span>
+                        <span>{item.workArcVoltage || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Рабочая: газ</span>
+                        <span>{item.workGasTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Рабочая: рампа</span>
+                        <span>{item.workRampUpTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Конец дуги: время</span>
+                        <span>{item.endArcTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Конец дуги: ток</span>
+                        <span>{item.endArcCurrentAmperage || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Конец дуги: напряжение</span>
+                        <span>{item.endArcVoltage || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Конец: газ</span>
+                        <span>{item.endGasTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Конец: рампа</span>
+                        <span>{item.endRampUpTime || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Колебания</span>
+                        <span>{item.weaving ? 'Да' : 'Нет'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Метод колебаний</span>
+                        <span>{item.weavingMethod || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Амплитуда L</span>
+                        <span>{item.swingLAmplitude || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Амплитуда R</span>
+                        <span>{item.swingRAmplitude || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Частота колебаний</span>
+                        <span>{item.weaveFreq || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Задержка слева</span>
+                        <span>{item.leftDwell || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Задержка справа</span>
+                        <span>{item.rightDwell || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Отслеживание дуги</span>
+                        <span>{item.enableArcTracking ? 'Да' : 'Нет'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Без боковой коррекции</span>
+                        <span>{item.noLateralCorrection ? 'Да' : 'Нет'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Без вертикальной коррекции</span>
+                        <span>{item.noVerticalCorrection ? 'Да' : 'Нет'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Макс. верт. угол коррекции</span>
+                        <span>{item.maxVerticalCorrAngle || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Макс. бок. угол коррекции</span>
+                        <span>{item.maxLateralCorrAngle || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Верт. лимит смещения</span>
+                        <span>{item.verticalOffsetLimit || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Бок. лимит смещения</span>
+                        <span>{item.lateralOffsetLimit || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Компенсация тока L/R</span>
+                        <span>{item.leftAndRightCurrentComp || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Комментарий</span>
+                        <span>{item.comment || '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Оценка сварщика</span>
+                        <span>{item.qualityScoreWelder ?? '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Оценка ОТК</span>
+                        <span>{item.qualityScoreOtk ?? '—'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Металл очищен</span>
+                        <span>{item.isMetalCleaned ? 'Да' : 'Нет'}</span>
+                      </div>
+                      <div className={styles.resultCardRow}>
+                        <span className={styles.resultCardLabel}>Дата сварки</span>
+                        <span>{item.weldingDate}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
